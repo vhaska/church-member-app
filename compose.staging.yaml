@@ -1,0 +1,39 @@
+name: church-member-staging
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: deploy/staging.Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://church_staging:${STAGING_DB_PASSWORD:?Set STAGING_DB_PASSWORD in .env.staging}@db:5432/church_staging?schema=public
+      APP_ORIGIN: ${STAGING_ORIGIN:?Set STAGING_ORIGIN to the demo HTTPS URL}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    ports:
+      - "127.0.0.1:${STAGING_PORT:-3301}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: church_staging
+      POSTGRES_USER: church_staging
+      POSTGRES_PASSWORD: ${STAGING_DB_PASSWORD:?Set STAGING_DB_PASSWORD in .env.staging}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U church_staging -d church_staging"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - staging_db:/var/lib/postgresql/data
+
+volumes:
+  staging_db:

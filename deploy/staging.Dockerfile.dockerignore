@@ -1,0 +1,13 @@
+**
+!package.json
+!package-lock.json
+!next.config.ts
+!tsconfig.json
+!src/
+!src/**
+!content/
+!content/**
+!prisma/
+!prisma/**
+!scripts/
+!scripts/**

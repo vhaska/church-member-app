@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: church
+      POSTGRES_USER: church
+      POSTGRES_PASSWORD: church_dev
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U church -d church"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - church_db:/var/lib/postgresql/data
+volumes:
+  church_db:

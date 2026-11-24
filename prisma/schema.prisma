@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  MEMBER
+  LEADER
+  ADMIN
+}
+
+enum Instrument {
+  SPIRITUALITY
+  GIFTS
+  HEALTH
+}
+
+model Church {
+  id          String       @id @default(cuid())
+  name        String
+  members     Member[]
+  invitations Invitation[]
+  campaigns   Campaign[]
+}
+
+model Member {
+  id           String    @id @default(cuid())
+  churchId     String
+  church       Church    @relation(fields: [churchId], references: [id])
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         Role      @default(MEMBER)
+  sessions     Session[]
+  passwordReset PasswordReset?
+  attempts     Attempt[]
+
+  @@index([churchId])
+}
+
+model Invitation {
+  digest    String   @id
+  churchId  String
+  church    Church   @relation(fields: [churchId], references: [id], onDelete: Cascade)
+  email     String
+  role      Role     @default(MEMBER)
+  expiresAt DateTime
+
+  @@index([churchId])
+}
+
+model Session {
+  digest    String   @id
+  memberId  String
+  member    Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+
+  @@index([memberId])
+}
+
+model PasswordReset {
+  memberId  String   @id
+  member    Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  digest    String   @unique
+  expiresAt DateTime
+}
+
+model LoginThrottle {
+  key       String   @id
+  count     Int
+  expiresAt DateTime
+}
+
+model InstrumentVersion {
+  id          String     @id @default(cuid())
+  instrument  Instrument
+  version     Int
+  definition  Json
+  publishedAt DateTime?
+  attempts    Attempt[]
+  campaigns   Campaign[]
+
+  @@unique([instrument, version])
+}
+
+model Attempt {
+  id          String            @id @default(cuid())
+  memberId    String
+  member      Member            @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  versionId   String
+  version     InstrumentVersion @relation(fields: [versionId], references: [id])
+  answers     Json              @default("{}")
+  result      Json?
+  revision    Int               @default(0)
+  createdAt   DateTime          @default(now())
+  submittedAt DateTime?
+
+  @@index([memberId, createdAt])
+}
+
+model Campaign {
+  id        String            @id @default(cuid())
+  churchId  String
+  church    Church            @relation(fields: [churchId], references: [id])
+  versionId String
+  version   InstrumentVersion @relation(fields: [versionId], references: [id])
+  name      String
+  opensAt   DateTime
+  closesAt  DateTime
+  responses SurveyResponse[]
+
+  @@index([churchId])
+}
+
+model SurveyResponse {
+  tokenDigest String   @id
+  campaignId  String
+  campaign    Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  answers     Json     @default("{}")
+  feedback    String?
+  revision    Int      @default(0)
+  submitted   Boolean  @default(false)
+
+  @@index([campaignId, submitted])
+}

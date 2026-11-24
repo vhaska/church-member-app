@@ -1,0 +1,87 @@
+:root { color-scheme: light; --ink: #172b25; --muted: #4b6259; --green: #235945; --line: #d5e1db; background: #f4f8f5; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+.wrap { width: min(100% - 2rem, 69rem); margin-inline: auto; }
+.top { background: #fff; border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; min-height: 4.25rem; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 750; }
+.brand span { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: .55rem; background: var(--green); color: white; margin-right: .4rem; }
+main { padding-block: 1.6rem 4rem; }
+h1, h2, h3 { line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.045em; }
+h2 { font-size: 1.45rem; margin-bottom: 1rem; }
+h3 { font-size: 1.2rem; }
+p { margin-block: .65rem; color: var(--muted); }
+a { color: var(--green); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #137e65; outline-offset: 4px; }
+.skip { position: absolute; top: .4rem; left: .4rem; background: white; padding: .5rem; transform: translateY(-150%); }
+.skip:focus { transform: none; }
+.panel { padding: clamp(1rem, 3vw, 1.65rem); background: white; border: 1px solid var(--line); border-radius: 1rem; }
+.auth { width: min(100%, 30rem); margin: 2rem auto; }
+.auth h1 { font-size: 2.25rem; }
+.stack, label { display: grid; gap: .4rem; }
+.stack { gap: 1rem; margin-block: 1.35rem; }
+label { font-weight: 650; }
+input, select, button { min-height: 2.8rem; border-radius: .55rem; font: inherit; }
+input, select { border: 1px solid #8a9e94; background: white; color: var(--ink); padding: .5rem .75rem; width: 100%; min-width: 0; }
+button { cursor: pointer; padding: .5rem 1rem; border: 1px solid var(--green); background: var(--green); color: white; font-weight: 650; }
+button:disabled { opacity: .65; cursor: wait; }
+small { color: var(--muted); font-weight: 400; }
+.error { color: #8e251b; }
+.toolbar, nav { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; }
+.toolbar { justify-content: space-between; margin-bottom: 1.4rem; }
+.toolbar p { font-weight: 700; color: var(--ink); }
+.quiet { background: transparent; color: var(--green); }
+.welcome { padding: clamp(1.4rem, 5vw, 3.25rem); margin-bottom: 2rem; background: #143e33; color: white; border-radius: 1.2rem; }
+.welcome p { color: #dbeee6; max-width: 42rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.card { display: flex; flex-direction: column; gap: .65rem; }
+.card p { margin: 0; }
+.metadata { color: var(--green); font-size: .875rem; font-weight: 700; }
+.card .status { margin-top: auto; padding-top: .65rem; border-top: 1px solid var(--line); font-size: .875rem; }
+.history { margin-top: 2rem; }
+.assessment-questions { margin: 0; padding-inline-start: clamp(2.5rem, 7vw, 3.5rem); }
+.assessment-questions li + li { margin-top: 1rem; }
+.assessment-rating { min-width: 0; margin: 0; padding: 0; border: 0; }
+.assessment-rating legend { padding: 0; font-weight: 650; }
+.assessment-options { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
+.assessment-options label { position: relative; display: block; cursor: pointer; }
+.assessment-options input { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; padding: 0; opacity: 0; }
+.assessment-options span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: .35rem .75rem;
+  border: 1px solid #8a9e94;
+  border-radius: .55rem;
+  font-size: .9rem;
+}
+.assessment-options label:hover span { border-color: var(--green); }
+.assessment-options input:checked + span { background: var(--green); color: white; }
+.assessment-options input:focus-visible + span { outline: 3px solid #137e65; outline-offset: 3px; }
+.spirituality-chart { display: grid; gap: .85rem; padding: 0; margin: 0; list-style: none; }
+.spirituality-chart-label { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; margin-bottom: .25rem; }
+.spirituality-chart-label span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.spirituality-chart-track { height: .85rem; border-radius: .4rem; background: #e7efe9; overflow: hidden; }
+.spirituality-chart-bar { height: 100%; background: var(--green); border-radius: .4rem; }
+.spirituality-insights { display: grid; gap: .75rem; }
+.spirituality-insights summary { color: var(--green); cursor: pointer; font-weight: 650; width: fit-content; }
+.assessment-history-list { padding: 0; margin: 0; list-style: none; }
+.assessment-history-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.assessment-history-list li + li { border-top: 1px solid var(--line); margin-top: .75rem; padding-top: .75rem; }
+.assessment-history-list time { display: block; color: var(--muted); font-size: .875rem; }
+textarea { width: 100%; padding: .6rem .75rem; border: 1px solid #8a9e94; border-radius: .55rem; color: var(--ink); font: inherit; resize: vertical; }
+.top .wrap { justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding-block: .5rem; }
+.language-selector { display: flex; gap: .4rem; align-items: center; }
+.temperament-profile { display: grid; grid-template-columns: repeat(21, 1fr); gap: clamp(1px, .35vw, 4px); }
+.temperament-profile span { height: .85rem; border-radius: .2rem; background: #e7efe9; }
+.temperament-profile .filled { background: var(--green); }
+.saved-answers { display: grid; gap: .65rem; padding-inline-start: 1.75rem; }
+.saved-answers li + li { border-top: 1px solid var(--line); padding-top: .65rem; }
+.saved-answers strong { display: block; color: var(--green); }
+#saved-answers summary { color: var(--green); font-weight: 700; cursor: pointer; }
+.result-detail { padding-block: .6rem; border-top: 1px solid var(--line); }
+.result-detail summary { cursor: pointer; font-weight: 650; }
+.temperament-details { display: grid; gap: .85rem; margin-block: 1rem; }
+.temperament-details dt { font-weight: 700; }
+.temperament-details dd { margin: .2rem 0 0; color: var(--muted); }

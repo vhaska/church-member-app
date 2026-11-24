@@ -1,0 +1,40 @@
+{
+  "name": "church-member-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run db:check && next dev --webpack",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "db:generate": "prisma generate",
+    "db:deploy": "prisma migrate deploy",
+    "bootstrap": "node --env-file-if-exists=.env scripts/bootstrap.cjs",
+    "db:check": "node --env-file-if-exists=.env scripts/check-db.cjs",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/*.test.mjs",
+    "test:integration": "node --test tests/portal.integration.mjs",
+    "password:reset": "node --env-file=.env scripts/reset-password.cjs",
+    "translations:check": "node scripts/translations.cjs check",
+    "translations:approve": "node scripts/translations.cjs approve",
+    "translations:sync": "node scripts/translations.cjs sync",
+    "predev": "npm run translations:sync",
+    "prebuild": "npm run translations:sync"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "next": "^16.2.0",
+    "nodemailer": "^10.6.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "prisma": "6.19.3",
+    "typescript": "^5.9"
+  }
+}
