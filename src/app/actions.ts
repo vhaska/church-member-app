@@ -4,9 +4,9 @@ import { Prisma } from "@prisma/client";
 import { redirect } from "next/navigation";
 import { db } from "../lib/database/db";
 import { withDatabaseFeedback } from "../lib/database/database-error";
-import { clearSession, createSession, digest, hashPassword, newToken, requireMember, validEmail, validToken, verifyPassword } from "../lib/accounts/auth";
+import { clearSession, createSession, digest, hashPassword, validEmail, validToken, verifyPassword } from "../lib/accounts/auth";
 
-type FormState = { error?: string; invitation?: string };
+type FormState = { error?: string };
 const field = (form: FormData, key: string) => String(form.get(key) ?? "");
 const emailField = (form: FormData) => field(form, "email").trim().toLowerCase();
 
@@ -64,25 +64,6 @@ async function registerWithDatabase(form: FormData): Promise<FormState> {
     throw error;
   }
   redirect("/dashboard");
-}
-
-export async function inviteMember(_: FormState, form: FormData): Promise<FormState> {
-  return withDatabaseFeedback(() => inviteMemberWithDatabase(form));
-}
-
-async function inviteMemberWithDatabase(form: FormData): Promise<FormState> {
-  const actor = await requireMember();
-  if (actor.role !== "ADMIN") return { error: "Administrator access is required." };
-  const email = emailField(form);
-  const role = field(form, "role");
-  if (!validEmail(email) || (role !== "MEMBER" && role !== "LEADER")) {
-    return { error: "Enter a valid email and choose a role." };
-  }
-  const invitation = newToken();
-  await db.invitation.create({
-    data: { digest: digest(invitation), email, role, churchId: actor.churchId, expiresAt: new Date(Date.now() + 48 * 3600_000) },
-  });
-  return { invitation };
 }
 
 export async function signOut() {

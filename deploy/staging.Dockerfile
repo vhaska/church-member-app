@@ -15,7 +15,7 @@ COPY --chown=node:node src ./src
 COPY --chown=node:node content ./content
 COPY --chown=node:node prisma ./prisma
 COPY --chown=node:node scripts ./scripts
-COPY --chown=node:node next.config.ts tsconfig.json ./
+COPY --chown=node:node next.config.ts prisma.config.ts tsconfig.json ./
 RUN npm run build
 
 ENV NODE_ENV=production

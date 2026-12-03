@@ -1,4 +1,4 @@
-const { PrismaClient } = require("@prisma/client");
+const { createDatabaseClient } = require("../src/lib/database/client.cjs");
 const { createHash, randomBytes, scrypt } = require("node:crypto");
 const { createInterface } = require("node:readline/promises");
 const { Writable } = require("node:stream");
@@ -49,7 +49,7 @@ async function main() {
   const salt = randomBytes(16).toString("hex");
   const hash = await derive(password, salt, 64);
   const key = createHash("sha256").update(email).digest("hex");
-  const db = new PrismaClient();
+  const db = createDatabaseClient();
   try {
     await db.$transaction(async (tx) => {
       const member = await tx.member.update({

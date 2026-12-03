@@ -4,7 +4,7 @@ A Next.js, TypeScript, PostgreSQL and Prisma application. The first release supp
 
 ## Run locally
 
-Use Node.js 22 or newer and a local PostgreSQL server. The included Compose file provides a development database with credentials matching the example environment file.
+Use Node.js 22.12 or newer and a local PostgreSQL server. The included Compose file provides a development database with credentials matching the example environment file.
 
 ```sh
 cp .env.example .env

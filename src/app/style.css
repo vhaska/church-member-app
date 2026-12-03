@@ -85,3 +85,5 @@ textarea { width: 100%; padding: .6rem .75rem; border: 1px solid #8a9e94; border
 .temperament-details { display: grid; gap: .85rem; margin-block: 1rem; }
 .temperament-details dt { font-weight: 700; }
 .temperament-details dd { margin: .2rem 0 0; color: var(--muted); }
+
+.member-email { overflow-wrap: anywhere; }

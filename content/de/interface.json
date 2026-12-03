@@ -170,5 +170,22 @@
   "ui.your-password-has-been-changed-sign-in-with-the-new-password": "Ihr Passwort wurde geändert. Melden Sie sich mit dem neuen Passwort an.",
   "ui.reset-your-church-member-portal-password": "Passwort für das Gemeindeportal zurücksetzen",
   "ui.open-this-link-to-choose-a-new-password-it-expires-in-30-minutes-and-can-only-be-used-once": "Öffnen Sie diesen Link, um ein neues Passwort zu wählen. Er ist 30 Minuten gültig und nur einmal verwendbar.",
-  "ui.if-you-did-not-ask-to-reset-your-password-you-can-ignore-this-email": "Wenn Sie kein neues Passwort angefordert haben, können Sie diese E-Mail ignorieren."
+  "ui.if-you-did-not-ask-to-reset-your-password-you-can-ignore-this-email": "Wenn Sie kein neues Passwort angefordert haben, können Sie diese E-Mail ignorieren.",
+  "ui.send-invitation": "Einladung senden",
+  "ui.invitation-sent": "Einladung an {email} gesendet.",
+  "ui.members-and-roles": "Mitglieder und Rollen",
+  "ui.administrator": "Administrator",
+  "ui.save-role": "Rolle speichern",
+  "ui.role-updated": "Rolle aktualisiert.",
+  "ui.invitation-email-unavailable": "Der E-Mail-Versand ist nicht verfügbar. Du kannst einen Code erstellen und ihn privat weitergeben.",
+  "ui.invitation-email-unavailable-share": "Der E-Mail-Versand ist nicht verfügbar. Gib den Code privat weiter.",
+  "ui.invitation-email-failed": "Die E-Mail konnte nicht gesendet werden. Gib den Code privat weiter.",
+  "ui.existing-member-role": "Dieses Konto existiert bereits. Ändere die Rolle in der Mitgliederliste.",
+  "ui.choose-member-and-role": "Wähle ein Mitglied und eine Rolle aus.",
+  "ui.cannot-change-own-role": "Du kannst deine eigene Rolle nicht ändern.",
+  "ui.member-not-found": "Dieses Mitglied wurde nicht gefunden.",
+  "ui.invitation-subject": "Einladung zum Mitgliederportal",
+  "ui.invitation-church-role": "Du wurdest zu {church} eingeladen. Deine Rolle ist {role}.",
+  "ui.invitation-instructions": "Öffne diesen Link und registriere dich mit der eingeladenen E-Mail-Adresse. Er ist 48 Stunden gültig und kann einmal verwendet werden.",
+  "ui.unexpected-invitation": "Wenn du diese Einladung nicht erwartet hast, kannst du diese E-Mail ignorieren."
 }

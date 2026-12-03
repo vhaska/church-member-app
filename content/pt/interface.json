@@ -170,5 +170,22 @@
   "ui.your-password-has-been-changed-sign-in-with-the-new-password": "A sua palavra-passe foi alterada. Inicie sessão com a nova palavra-passe.",
   "ui.reset-your-church-member-portal-password": "Reponha a palavra-passe do portal de membros",
   "ui.open-this-link-to-choose-a-new-password-it-expires-in-30-minutes-and-can-only-be-used-once": "Abra esta ligação para escolher uma nova palavra-passe. Expira em 30 minutos e só pode ser usada uma vez.",
-  "ui.if-you-did-not-ask-to-reset-your-password-you-can-ignore-this-email": "Se não pediu a reposição da palavra-passe, pode ignorar este e-mail."
+  "ui.if-you-did-not-ask-to-reset-your-password-you-can-ignore-this-email": "Se não pediu a reposição da palavra-passe, pode ignorar este e-mail.",
+  "ui.send-invitation": "Enviar convite",
+  "ui.invitation-sent": "Convite enviado para {email}.",
+  "ui.members-and-roles": "Membros e funções",
+  "ui.administrator": "Administrador",
+  "ui.save-role": "Guardar função",
+  "ui.role-updated": "Função atualizada.",
+  "ui.invitation-email-unavailable": "O envio de e-mail está indisponível. Pode criar um código para partilhar em privado.",
+  "ui.invitation-email-unavailable-share": "O envio de e-mail está indisponível. Partilhe o código em privado.",
+  "ui.invitation-email-failed": "Não foi possível enviar o e-mail. Partilhe o código em privado.",
+  "ui.existing-member-role": "Esta conta já existe. Altere a função na lista de membros.",
+  "ui.choose-member-and-role": "Escolha um membro e uma função.",
+  "ui.cannot-change-own-role": "Não pode alterar a sua própria função.",
+  "ui.member-not-found": "Não foi possível encontrar este membro.",
+  "ui.invitation-subject": "Convite para o portal de membros",
+  "ui.invitation-church-role": "Recebeu um convite para {church} com a função de {role}.",
+  "ui.invitation-instructions": "Abra esta ligação para se registar com o e-mail convidado. Expira em 48 horas e só pode ser usada uma vez.",
+  "ui.unexpected-invitation": "Se não esperava este convite, pode ignorar este e-mail."
 }

@@ -29,3 +29,14 @@ test("successful and invalid-credential form responses pass through", async () =
     assert.equal(await withDatabaseFeedback(async () => state), state);
   }
 });
+
+test("raw queries distinguish PostgreSQL connection failures from SQL errors", async () => {
+  const rawError = (kind) => Object.assign(new Error("Raw query failed"), {
+    code: "P2010",
+    meta: { driverAdapterError: { cause: { kind } } },
+  });
+  assert.deepEqual(await withDatabaseFeedback(async () => { throw rawError("DatabaseNotReachable"); }),
+    { error: databaseUnavailableMessage });
+  const sqlError = rawError("postgres");
+  await assert.rejects(withDatabaseFeedback(async () => { throw sqlError; }), (error) => error === sqlError);
+});

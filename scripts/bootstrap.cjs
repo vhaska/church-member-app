@@ -1,4 +1,4 @@
-const { PrismaClient } = require("@prisma/client");
+const { createDatabaseClient } = require("../src/lib/database/client.cjs");
 const { createHash, randomBytes } = require("node:crypto");
 
 async function main() {
@@ -9,7 +9,7 @@ async function main() {
     process.exitCode = 1;
     return;
   }
-  const db = new PrismaClient();
+  const db = createDatabaseClient();
   try {
     const code = randomBytes(32).toString("base64url");
     await db.church.create({

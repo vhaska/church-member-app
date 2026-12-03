@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { createHash, randomBytes } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { PrismaClient } from "@prisma/client";
+import { createDatabaseClient } from "../src/lib/database/client.cjs";
 
 const base = process.env.TEST_PORTAL_URL;
 const databaseUrl = process.env.TEST_DATABASE_URL;
@@ -35,7 +36,7 @@ function session(response) {
 test("registration, single-use invitations, role restrictions and sign-out", { skip: !databaseUrl }, async () => {
   assert.ok(base, "Set TEST_PORTAL_URL to the app connected to TEST_DATABASE_URL");
   assert.match(new URL(databaseUrl).pathname, /_test$/, "Use a dedicated database ending in _test");
-  const db = new PrismaClient({ datasourceUrl: databaseUrl });
+  const db = createDatabaseClient(databaseUrl);
   const suffix = randomBytes(8).toString("hex");
   const adminEmail = `admin-${suffix}@example.org`;
   const memberEmail = `member-${suffix}@example.org`;
@@ -53,7 +54,19 @@ test("registration, single-use invitations, role restrictions and sign-out", { s
     assert.equal((await request("/dashboard")).headers.get("location"), "/sign-in");
     const admin = session(await request("/register", null, { name: "Test Admin", email: adminEmail, password, code }));
     const invite = await request("/administration", admin, { email: memberEmail, role: "MEMBER" });
-    const invitedCode = (await invite.text()).match(/readonly=""[^>]*value="([\w-]{43})"/i)?.[1];
+    const invitePage = await invite.text();
+    let invitedCode = invitePage.match(/readonly=""[^>]*value="([\w-]{43})"/i)?.[1];
+    if (process.env.TEST_SMTP_CAPTURE) {
+      assert.match(invitePage, /Invitation sent to/);
+      const message = JSON.parse(await readFile(process.env.TEST_SMTP_CAPTURE, "utf8"));
+      assert.equal(message.to, memberEmail);
+      assert.match(message.text, /as Member/);
+      const link = new URL(message.text.match(/https?:\/\/[^\s]+\/register#[^\s]+/)?.[0] ?? "");
+      const params = new URLSearchParams(link.hash.slice(1));
+      assert.equal(link.search, "");
+      assert.equal(params.get("email"), memberEmail);
+      invitedCode = params.get("code");
+    }
     assert.ok(invitedCode, "Expected an invitation code");
     const registration = { name: "Test Member", email: memberEmail, password, code: invitedCode };
     const member = session(await request("/register", null, registration));
@@ -61,6 +74,16 @@ test("registration, single-use invitations, role restrictions and sign-out", { s
     assert.equal((await request("/administration", member)).status, 404);
     assert.equal((await request("/church-health", member)).status, 404);
     assert.equal((await request("/church-health", admin)).status, 200);
+    const memberAccount = await db.member.findUniqueOrThrow({ where: { email: memberEmail }, select: { id: true } });
+    const adminAccount = await db.member.findUniqueOrThrow({ where: { email: adminEmail }, select: { id: true } });
+    const promote = await request("/administration", admin, { memberId: memberAccount.id, role: "LEADER" });
+    assert.match(await promote.text(), /Role updated/);
+    assert.equal((await request("/church-health", member)).status, 200);
+    assert.equal((await request("/administration", member)).status, 404);
+    const selfChange = await request("/administration", admin, { memberId: adminAccount.id, role: "MEMBER" });
+    assert.match(await selfChange.text(), /cannot change your own role/);
+    const duplicateInvite = await request("/administration", admin, { email: memberEmail, role: "ADMIN" });
+    assert.match(await duplicateInvite.text(), /account already exists/);
     const signedIn = session(await request("/sign-in", null, { email: memberEmail, password }));
     const answers = Object.fromEntries(Array.from({ length: 70 }, (_, index) => [
       `question-${Math.floor(index / 7) + 1}-${index % 7 + 1}`, "3",

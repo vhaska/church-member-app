@@ -170,5 +170,22 @@
   "ui.your-password-has-been-changed-sign-in-with-the-new-password": "Heslo bylo změněno. Přihlaste se novým heslem.",
   "ui.reset-your-church-member-portal-password": "Obnova hesla k portálu členů sboru",
   "ui.open-this-link-to-choose-a-new-password-it-expires-in-30-minutes-and-can-only-be-used-once": "Tento odkaz otevřete a nastavte nové heslo. Platí 30 minut a lze ho použít jen jednou.",
-  "ui.if-you-did-not-ask-to-reset-your-password-you-can-ignore-this-email": "Pokud jste o obnovu hesla nežádali, můžete tento e-mail ignorovat."
+  "ui.if-you-did-not-ask-to-reset-your-password-you-can-ignore-this-email": "Pokud jste o obnovu hesla nežádali, můžete tento e-mail ignorovat.",
+  "ui.send-invitation": "Odeslat pozvánku",
+  "ui.invitation-sent": "Pozvánka byla odeslána na {email}.",
+  "ui.members-and-roles": "Členové a role",
+  "ui.administrator": "Správce",
+  "ui.save-role": "Uložit roli",
+  "ui.role-updated": "Role byla změněna.",
+  "ui.invitation-email-unavailable": "Odesílání e-mailů je nedostupné. Můžeš vytvořit kód a předat ho soukromě.",
+  "ui.invitation-email-unavailable-share": "Odesílání e-mailů je nedostupné. Předej kód soukromě.",
+  "ui.invitation-email-failed": "E-mail se nepodařilo odeslat. Předej kód soukromě.",
+  "ui.existing-member-role": "Tento účet už existuje. Roli změníš v seznamu členů.",
+  "ui.choose-member-and-role": "Vyber člena a roli.",
+  "ui.cannot-change-own-role": "Vlastní roli nemůžeš změnit.",
+  "ui.member-not-found": "Člena se nepodařilo najít.",
+  "ui.invitation-subject": "Pozvánka do členského portálu",
+  "ui.invitation-church-role": "Dostal(a) jsi pozvánku do sboru {church}. Tvoje role je {role}.",
+  "ui.invitation-instructions": "Otevři odkaz a zaregistruj se s pozvanou e-mailovou adresou. Odkaz platí 48 hodin a lze ho použít jednou.",
+  "ui.unexpected-invitation": "Pokud jsi pozvánku nečekal(a), můžeš tento e-mail ignorovat."
 }

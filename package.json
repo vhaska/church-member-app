@@ -20,10 +20,11 @@
     "prebuild": "npm run translations:sync"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12"
   },
   "dependencies": {
-    "@prisma/client": "6.19.3",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
     "next": "^16.2.0",
     "nodemailer": "^10.6.1",
     "react": "^19.2.0",
@@ -34,7 +35,12 @@
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "prisma": "6.19.3",
+    "prisma": "7.10.1",
     "typescript": "^5.9"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.6"
+    }
   }
 }

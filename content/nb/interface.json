@@ -170,5 +170,22 @@
   "ui.your-password-has-been-changed-sign-in-with-the-new-password": "Passordet ditt er endret. Logg inn med det nye passordet.",
   "ui.reset-your-church-member-portal-password": "Tilbakestill passordet til menighetsportalen",
   "ui.open-this-link-to-choose-a-new-password-it-expires-in-30-minutes-and-can-only-be-used-once": "Åpne lenken for å velge et nytt passord. Den utløper etter 30 minutter og kan bare brukes én gang.",
-  "ui.if-you-did-not-ask-to-reset-your-password-you-can-ignore-this-email": "Hvis du ikke ba om å tilbakestille passordet, kan du se bort fra denne e-posten."
+  "ui.if-you-did-not-ask-to-reset-your-password-you-can-ignore-this-email": "Hvis du ikke ba om å tilbakestille passordet, kan du se bort fra denne e-posten.",
+  "ui.send-invitation": "Send invitasjon",
+  "ui.invitation-sent": "Invitasjon sendt til {email}.",
+  "ui.members-and-roles": "Medlemmer og roller",
+  "ui.administrator": "Administrator",
+  "ui.save-role": "Lagre rolle",
+  "ui.role-updated": "Rollen er oppdatert.",
+  "ui.invitation-email-unavailable": "E-postsending er utilgjengelig. Du kan opprette en kode og dele den privat.",
+  "ui.invitation-email-unavailable-share": "E-postsending er utilgjengelig. Del koden privat.",
+  "ui.invitation-email-failed": "E-posten kunne ikke sendes. Del koden privat.",
+  "ui.existing-member-role": "Kontoen finnes allerede. Endre rollen i medlemslisten.",
+  "ui.choose-member-and-role": "Velg et medlem og en rolle.",
+  "ui.cannot-change-own-role": "Du kan ikke endre din egen rolle.",
+  "ui.member-not-found": "Medlemmet ble ikke funnet.",
+  "ui.invitation-subject": "Invitasjon til medlemsportalen",
+  "ui.invitation-church-role": "Du er invitert til {church} med rollen {role}.",
+  "ui.invitation-instructions": "Åpne denne lenken for å registrere deg med den inviterte e-postadressen. Lenken utløper om 48 timer og kan brukes én gang.",
+  "ui.unexpected-invitation": "Hvis du ikke ventet denne invitasjonen, kan du se bort fra e-posten."
 }

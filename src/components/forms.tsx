@@ -1,29 +1,35 @@
 "use client";
 
+import { useActionState, useEffect, useRef } from "react";
+import { register, signIn } from "../app/actions";
 import { useTranslator } from "./locale-provider";
 
-import { useActionState } from "react";
-import { inviteMember, register, signIn } from "../app/actions";
-
-export function PortalForm({ mode }: { mode: "sign-in" | "register" | "invite" }) {
+export function PortalForm({ mode }: { mode: "sign-in" | "register" }) {
   const t = useTranslator();
-  const action = mode === "invite" ? inviteMember : mode === "register" ? register : signIn;
-  const [state, submit, pending] = useActionState(action, {});
-  const label = mode === "invite" ? "Create invitation" : mode === "register" ? "Create account" : "Sign in";
+  const isRegistration = mode === "register";
+  const [state, submit, pending] = useActionState(isRegistration ? register : signIn, {});
+  const emailInput = useRef<HTMLInputElement>(null);
+  const codeInput = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!isRegistration || !emailInput.current || !codeInput.current) return;
+    const invitation = new URLSearchParams(window.location.hash.slice(1));
+    const code = invitation.get("code");
+    const email = invitation.get("email");
+    if (!code || !/^[\w-]{43}$/.test(code) || !email || email.length > 254) return;
+    emailInput.current.defaultValue = email;
+    codeInput.current.defaultValue = code;
+  }, [isRegistration]);
 
   return <form action={submit} className="stack">
-    {mode === "register" && <label>{t("Full name")}<input name="name" autoComplete="name" required minLength={2} maxLength={100} /></label>}
-    <label>{t("Email address")}<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
-    {mode === "register" && <label>{t("Invitation code")}<input name="code" required minLength={43} maxLength={43} autoCapitalize="none" spellCheck={false} /></label>}
-    {mode !== "invite" && <label>{t("Password")}<input name="password" type="password" autoComplete={mode === "register" ? "new-password" : "current-password"}
-      required minLength={mode === "register" ? 12 : undefined} maxLength={128} />
-      {mode === "register" && <small>{t("Use at least 12 characters.")}</small>}
-    </label>}
-    {mode === "invite" && <label>{t("Role")}<select name="role"><option value="MEMBER">{t("Member")}</option><option value="LEADER">{t("Ministry leader")}</option></select></label>}
+    {isRegistration && <label>{t("Full name")}<input name="name" autoComplete="name" required minLength={2} maxLength={100} /></label>}
+    <label>{t("Email address")}<input ref={emailInput} name="email" type="email" autoComplete="email" required maxLength={254} /></label>
+    {isRegistration && <label>{t("Invitation code")}<input ref={codeInput} name="code" required minLength={43} maxLength={43} autoCapitalize="none" spellCheck={false} /></label>}
+    <label>{t("Password")}<input name="password" type="password" autoComplete={isRegistration ? "new-password" : "current-password"}
+      required minLength={isRegistration ? 12 : undefined} maxLength={128} />
+      {isRegistration && <small>{t("Use at least 12 characters.")}</small>}
+    </label>
     {state.error && <p role="alert" className="error">{t(state.error)}</p>}
-    {state.invitation && <div role="status"><p>{t("Share this invitation code privately. It expires in 48 hours.")}</p>
-      <label>{t("Invitation code")}<input readOnly value={state.invitation} onFocus={(event) => event.currentTarget.select()} /></label>
-    </div>}
-    <button disabled={pending}>{t(pending ? "Please wait…" : label)}</button>
+    <button disabled={pending}>{t(pending ? "Please wait…" : isRegistration ? "Create account" : "Sign in")}</button>
   </form>;
 }

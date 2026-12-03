@@ -170,5 +170,22 @@
   "ui.your-password-has-been-changed-sign-in-with-the-new-password": "Your password has been changed. Sign in with the new password.",
   "ui.reset-your-church-member-portal-password": "Reset your Church Member Portal password",
   "ui.open-this-link-to-choose-a-new-password-it-expires-in-30-minutes-and-can-only-be-used-once": "Open this link to choose a new password. It expires in 30 minutes and can only be used once.",
-  "ui.if-you-did-not-ask-to-reset-your-password-you-can-ignore-this-email": "If you did not ask to reset your password, you can ignore this email."
+  "ui.if-you-did-not-ask-to-reset-your-password-you-can-ignore-this-email": "If you did not ask to reset your password, you can ignore this email.",
+  "ui.send-invitation": "Send invitation",
+  "ui.invitation-sent": "Invitation sent to {email}.",
+  "ui.members-and-roles": "Members and roles",
+  "ui.administrator": "Administrator",
+  "ui.save-role": "Save role",
+  "ui.role-updated": "Role updated.",
+  "ui.invitation-email-unavailable": "Email delivery is unavailable. You can create a code to share privately.",
+  "ui.invitation-email-unavailable-share": "Email delivery is unavailable. Share the code privately.",
+  "ui.invitation-email-failed": "The email could not be sent. Share the code privately.",
+  "ui.existing-member-role": "This account already exists. Change its role in the member list.",
+  "ui.choose-member-and-role": "Choose a member and role.",
+  "ui.cannot-change-own-role": "You cannot change your own role.",
+  "ui.member-not-found": "This member could not be found.",
+  "ui.invitation-subject": "Invitation to Church Member Portal",
+  "ui.invitation-church-role": "You have been invited to {church} as {role}.",
+  "ui.invitation-instructions": "Open this link to register with the invited email address. It expires in 48 hours and can be used once.",
+  "ui.unexpected-invitation": "If you were not expecting this invitation, you can ignore this email."
 }
