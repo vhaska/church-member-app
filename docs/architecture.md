@@ -1,5 +1,7 @@
 # Architecture
 
+[UML sekvenční diagram registrace a datový model](diagrams.md)
+
 A Next.js App Router application on Node.js uses Prisma and PostgreSQL. Server Components render private data and Server Actions handle mutations. Congregation membership defines authorization. Roles are read from PostgreSQL on each request and never taken from client input.
 
 | Role | Access |
