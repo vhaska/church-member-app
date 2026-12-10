@@ -14,7 +14,7 @@ type InvitationState = { error?: string; invitation?: string; sentTo?: string; n
 type RoleState = { error?: string; saved?: boolean };
 const accessRequired = { error: "Administrator access is required." };
 
-// Serialize membership changes within the congregation and recheck the caller under the lock.
+/** Serialize membership changes within the congregation and recheck the caller under the lock. */
 async function canManageMembers(tx: Prisma.TransactionClient, actor: { id: string; churchId: string }) {
   await tx.$queryRaw`SELECT id FROM "Church" WHERE id = ${actor.churchId} FOR UPDATE`;
   return Boolean(await tx.member.findFirst({
@@ -23,6 +23,7 @@ async function canManageMembers(tx: Prisma.TransactionClient, actor: { id: strin
   }));
 }
 
+/** Replace outstanding invitations for the recipient and return a private sharing code if email fails. */
 export async function inviteMember(_: InvitationState, form: FormData): Promise<InvitationState> {
   return withDatabaseFeedback(async () => {
     const actor = await requireMember();
@@ -60,6 +61,7 @@ export async function inviteMember(_: InvitationState, form: FormData): Promise<
   });
 }
 
+/** Restrict role changes to the caller's congregation and prevent admins from changing their own role. */
 export async function changeMemberRole(_: RoleState, form: FormData): Promise<RoleState> {
   return withDatabaseFeedback(async () => {
     const actor = await requireMember();

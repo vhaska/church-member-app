@@ -7,6 +7,7 @@ import { changeLanguage } from "./language-action";
 import { LocaleProvider } from "../components/locale-provider";
 import "./style.css";
 
+/** Localize the browser title using the language selected for the request. */
 export async function generateMetadata(): Promise<Metadata> {
   const t = translator(await getLocale());
   return {
@@ -16,6 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/** Provide the locale and shared document structure to every portal page. */
 export default async function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
   const locale = await getLocale();
   const t = translator(locale);

@@ -1,6 +1,7 @@
 import type { Locale } from "../i18n/locale";
 import { legacyHealthCategories, readHealthCategories } from "./church-health";
 
+/** Use localized standard questions where applicable while preserving saved campaign content. */
 export function localizedHealthCategories(definition: unknown, locale: Locale) {
   const categories = readHealthCategories(definition);
   if (!categories || locale === "en") return categories;

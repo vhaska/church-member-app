@@ -4,6 +4,7 @@ import { createConnection } from "node:net";
 import { isAbsolute } from "node:path";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
 
+/** Let Nodemailer connect to the private Unix socket when mail is relayed by the host. */
 function connectLocalRelay(path: string): NonNullable<SMTPTransport.Options["getSocket"]> {
   return (_options, callback) => {
     const socket = createConnection(path);
@@ -21,6 +22,7 @@ function connectLocalRelay(path: string): NonNullable<SMTPTransport.Options["get
   };
 }
 
+/** Centralize mail availability so account workflows can select an appropriate fallback. */
 export function portalMailConfig() {
   const { APP_ORIGIN, SMTP_HOST, SMTP_FROM, SMTP_USER, SMTP_PASSWORD, SMTP_UNIX_SOCKET } = process.env;
   if (!APP_ORIGIN || !SMTP_FROM || (!SMTP_HOST && !SMTP_UNIX_SOCKET) ||

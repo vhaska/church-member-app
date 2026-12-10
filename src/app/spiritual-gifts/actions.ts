@@ -9,6 +9,7 @@ import { savePersonalAssessment } from "../../lib/assessments/personal-assessmen
 import { gifts, giftsVersionPrefix, getGiftQuestions } from "../../lib/assessments/spiritual-gifts";
 import { spiritualityQuestionId } from "../../lib/assessments/spirituality";
 
+/** Validate and score the gift survey before opening its saved result. */
 export async function submitGifts(locale: Locale, formData: FormData) {
   const member = await requireMember();
   const answers: Record<string, number> = {};

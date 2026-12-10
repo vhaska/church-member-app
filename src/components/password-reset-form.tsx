@@ -4,6 +4,7 @@ import { useActionState, useEffect, useState } from "react";
 import { useTranslator } from "./locale-provider";
 import { completePasswordReset, requestPasswordReset } from "../app/password-reset-actions";
 
+/** Keep recovery request feedback on the form after submission. */
 export function PasswordResetRequestForm() {
   const t = useTranslator();
   const [state, submit, pending] = useActionState(requestPasswordReset, {});
@@ -18,6 +19,7 @@ export function PasswordResetRequestForm() {
   </form>;
 }
 
+/** Collect the new password and show the result of token validation and password update. */
 export function NewPasswordForm() {
   const t = useTranslator();
   const [state, submit, pending] = useActionState(completePasswordReset, {});

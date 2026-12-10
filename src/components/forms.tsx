@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef } from "react";
 import { register, signIn } from "../app/actions";
 import { useTranslator } from "./locale-provider";
 
+/** Share account form handling while rendering only the fields needed for the current mode. */
 export function PortalForm({ mode }: { mode: "sign-in" | "register" }) {
   const t = useTranslator();
   const isRegistration = mode === "register";

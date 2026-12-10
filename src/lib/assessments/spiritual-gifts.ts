@@ -25,6 +25,7 @@ export const gifts = {
 
 export const giftsQuestionCount = 128;
 
+/** Pair localized gift statements with their stable scoring categories. */
 export function getGiftQuestions(locale: Locale) {
   return names.map((name, group) => ({
     name,
@@ -35,6 +36,7 @@ export function getGiftQuestions(locale: Locale) {
   }));
 }
 
+/** Look up localized guidance for the gift shown in a member's result. */
 export function getGiftGuidance(locale: Locale, name: string) {
   if (!names.includes(name)) return undefined;
   const key = "gifts." + name.toLowerCase().replace("/", "-");

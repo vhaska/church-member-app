@@ -10,6 +10,7 @@ const temperaments = [
   "meditative", "serving", "sensory", "contemplative", "traditionalist",
 ];
 
+/** Build the localized questionnaire and scoring metadata used for a spirituality attempt. */
 export function getSpiritualityInstrument(locale: Locale) {
   return {
     scale: Array.from({ length: 4 }, (_, index) => spiritualityContent(locale, `spirituality.scale.${index}`)),

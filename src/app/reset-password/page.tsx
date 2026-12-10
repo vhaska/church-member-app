@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslator } from "../../lib/i18n/request-locale";
 import { NewPasswordForm } from "../../components/password-reset-form";
 
+/** Provide the page for completing a password reset from the emailed link. */
 export default async function ResetPassword() {
   const t = await getTranslator();
   return <section className="panel auth">

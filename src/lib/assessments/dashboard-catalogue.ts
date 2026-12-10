@@ -11,6 +11,7 @@ export const assessments = [
 ];
 
 // Older versions keep their result links. Unknown formats still appear in history.
+/** Select the result route and display label appropriate to the saved instrument version. */
 export function historyPresentation(instrument: Instrument, versionId: string) {
   const title = instrument === "SPIRITUALITY" ? spiritualityTitle
     : instrument === "GIFTS" ? gifts.title : healthTitle;

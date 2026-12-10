@@ -8,6 +8,7 @@ import { requireMember } from "../../lib/accounts/auth";
 import { db } from "../../lib/database/db";
 import { aggregateHealthScores, healthCategories, minimumHealthResponses, ncdHealthPrefix, readHealthCategories, standardHealthCategories } from "../../lib/assessments/church-health";
 
+/** Make congregation health scores and their available statement details readable together. */
 function ScoreChart({ scores, format, detailLabel }: {
   scores: ReturnType<typeof aggregateHealthScores>;
   format: Intl.NumberFormat;
@@ -28,6 +29,7 @@ function ScoreChart({ scores, format, detailLabel }: {
   </ol>;
 }
 
+/** Show authorized leaders congregation aggregates and historical campaign reports. */
 export default async function ChurchHealth() {
   const member = await requireMember();
   if (member.role === "MEMBER") notFound();

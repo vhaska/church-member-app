@@ -6,6 +6,7 @@ import { changeMemberRole, inviteMember } from "../app/administration/actions";
 import { roleLabels } from "../lib/accounts/roles";
 import { useTranslator } from "./locale-provider";
 
+/** Use one set of translated role choices in invitation and membership forms. */
 function RoleSelect({ value }: { value: Role }) {
   const t = useTranslator();
   return <label>{t("Role")}
@@ -15,6 +16,7 @@ function RoleSelect({ value }: { value: Role }) {
   </label>;
 }
 
+/** Guide the administrator through email delivery or private sharing of an invitation code. */
 export function InvitationForm({ emailEnabled }: { emailEnabled: boolean }) {
   const t = useTranslator();
   const [state, submit, pending] = useActionState(inviteMember, {});
@@ -31,6 +33,7 @@ export function InvitationForm({ emailEnabled }: { emailEnabled: boolean }) {
   </form>;
 }
 
+/** Show save feedback beside the member whose role is being changed. */
 export function MemberRoleForm({ id, role }: { id: string; role: Role }) {
   const t = useTranslator();
   const [state, submit, pending] = useActionState(changeMemberRole, {});

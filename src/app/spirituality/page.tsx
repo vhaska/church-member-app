@@ -14,6 +14,7 @@ import { submitSpirituality } from "./actions";
 
 type Temperament = ReturnType<typeof getSpiritualityInstrument>["categories"][number];
 
+/** Present the reflection guidance for a scored spirituality temperament. */
 function TemperamentProfile({ type, locale }: { type: Temperament; locale: Awaited<ReturnType<typeof getLocale>> }) {
   const t = translator(locale);
   return <>
@@ -28,6 +29,7 @@ function TemperamentProfile({ type, locale }: { type: Temperament; locale: Await
   </>;
 }
 
+/** Let a member open the spirituality instrument or revisit a saved result they own. */
 export default async function SpiritualityPage({
   searchParams,
 }: {

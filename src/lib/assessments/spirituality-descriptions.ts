@@ -9,6 +9,7 @@ const names = new Set([
   "Simplicity and discipline",
 ]);
 
+/** Keep reflection guidance available when viewing older spirituality results. */
 export function getLegacySpiritualityDescription(locale: Locale, name: string) {
   if (!names.has(name)) return undefined;
   const key = "legacy-spirituality." + name.toLowerCase().replaceAll(" ", "-");

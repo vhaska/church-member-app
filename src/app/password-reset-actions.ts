@@ -12,6 +12,7 @@ type ResetState = { error?: string; sent?: boolean };
 const invalidLink = "This reset link is invalid or has expired.";
 const lifetime = 30 * 60 * 1000;
 
+/** Offer account recovery without revealing whether the submitted email belongs to a member. */
 export async function requestPasswordReset(_: ResetState, form: FormData): Promise<ResetState> {
   const config = passwordResetMailConfig();
   if (!config) return { error: "Email password reset is currently unavailable." };
@@ -54,6 +55,7 @@ export async function requestPasswordReset(_: ResetState, form: FormData): Promi
   return { sent: true };
 }
 
+/** Consume the recovery token with the password update and revoke existing sessions. */
 export async function completePasswordReset(_: ResetState, form: FormData): Promise<ResetState> {
   return withDatabaseFeedback(async () => {
     const token = form.get("token");

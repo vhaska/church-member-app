@@ -7,13 +7,17 @@ import { withDatabaseFeedback } from "../lib/database/database-error";
 import { clearSession, createSession, digest, hashPassword, validEmail, validToken, verifyPassword } from "../lib/accounts/auth";
 
 type FormState = { error?: string };
+/** Normalize missing form fields before account validation. */
 const field = (form: FormData, key: string) => String(form.get(key) ?? "");
+/** Use the same normalized email for account lookup and registration. */
 const emailField = (form: FormData) => field(form, "email").trim().toLowerCase();
 
+/** Translate database outages into form feedback at the sign-in boundary. */
 export async function signIn(_: FormState, form: FormData): Promise<FormState> {
   return withDatabaseFeedback(() => signInWithDatabase(form));
 }
 
+/** Apply the sign-in throttle and create a session only after credential verification. */
 async function signInWithDatabase(form: FormData): Promise<FormState> {
   const email = emailField(form);
   const password = field(form, "password");
@@ -35,10 +39,12 @@ async function signInWithDatabase(form: FormData): Promise<FormState> {
   redirect("/dashboard");
 }
 
+/** Translate database outages into form feedback at the registration boundary. */
 export async function register(_: FormState, form: FormData): Promise<FormState> {
   return withDatabaseFeedback(() => registerWithDatabase(form));
 }
 
+/** Bind registration to a valid invitation and consume it atomically with account creation. */
 async function registerWithDatabase(form: FormData): Promise<FormState> {
   const name = field(form, "name").trim();
   const email = emailField(form);
@@ -66,6 +72,7 @@ async function registerWithDatabase(form: FormData): Promise<FormState> {
   redirect("/dashboard");
 }
 
+/** Revoke the current session before sending the browser back to sign-in. */
 export async function signOut() {
   await clearSession();
   redirect("/sign-in");

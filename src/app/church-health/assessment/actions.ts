@@ -9,6 +9,7 @@ import { savePersonalAssessment } from "../../../lib/assessments/personal-assess
 import type { Locale } from "../../../lib/i18n/locale";
 import { spiritualityQuestionId } from "../../../lib/assessments/spirituality";
 
+/** Save the member's health questionnaire with a review snapshot for later access. */
 export async function submitPersonalHealth(locale: Locale, formData: FormData) {
   const member = await requireMember();
   const categories = standardHealthCategories(locale);

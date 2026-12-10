@@ -1,6 +1,7 @@
 const { createDatabaseClient } = require("../src/lib/database/client.cjs");
 const { createHash, randomBytes } = require("node:crypto");
 
+/** Provision a congregation and its initial administrator invitation from the command line. */
 async function main() {
   const name = process.argv[2]?.trim();
   const email = process.argv[3]?.trim().toLowerCase();

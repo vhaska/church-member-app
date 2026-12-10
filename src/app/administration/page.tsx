@@ -7,6 +7,7 @@ import { roleLabels } from "../../lib/accounts/roles";
 import { db } from "../../lib/database/db";
 import { getTranslator } from "../../lib/i18n/request-locale";
 
+/** Limit membership management to administrators and load the members they can manage. */
 export default async function Administration() {
   const actor = await requireMember();
   if (actor.role !== "ADMIN") notFound();

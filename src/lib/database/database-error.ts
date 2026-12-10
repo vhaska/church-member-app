@@ -2,6 +2,7 @@ const unavailableCodes = new Set(["P1001", "P1002", "P1017", "P2024"]);
 
 const unavailableDriverKinds = new Set(["DatabaseNotReachable", "ConnectionClosed", "SocketTimeout", "TooManyConnections"]);
 
+/** Recognize connection failures wrapped as raw-query errors without masking SQL failures. */
 function rawQueryConnectionFailed(error: object): boolean {
   if (!("code" in error) || error.code !== "P2010" || !("meta" in error)) return false;
   const meta = error.meta as { driverAdapterError?: { cause?: { kind?: string } } } | undefined;
@@ -11,6 +12,7 @@ function rawQueryConnectionFailed(error: object): boolean {
 
 export const databaseUnavailableMessage = "The portal can’t reach its database right now. Please try again shortly.";
 
+/** Distinguish temporary database unavailability from programming and framework errors. */
 export function isDatabaseUnavailable(error: unknown): boolean {
   if (!error || typeof error !== "object") return false;
   return ("code" in error && typeof error.code === "string" && unavailableCodes.has(error.code)) ||

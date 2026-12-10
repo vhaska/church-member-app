@@ -21,6 +21,7 @@ const legacyHealthSections = [
   "serving-and-developing-people", "communication-and-coordination", "mission-and-community",
 ];
 
+/** Build the localized categories for a specified questionnaire structure. */
 function healthCategoriesFor(locale: Locale, sections: string[], questionCount: number) {
   return sections.map((section) => ({
     name: churchHealthContent(locale, `health.${section}.title`),
@@ -29,21 +30,26 @@ function healthCategoriesFor(locale: Locale, sections: string[], questionCount: 
   }));
 }
 
+/** Use the current eight-area questionnaire for new personal health attempts. */
 export function standardHealthCategories(locale: Locale) {
   return healthCategoriesFor(locale, standardHealthSections, questionsPerArea);
 }
 
+/** Keep the historical question structure available for older health data. */
 export function legacyHealthCategories(locale: Locale) {
   return healthCategoriesFor(locale, legacyHealthSections, 6);
 }
 
 export const healthCategories = standardHealthCategories("en");
 export const healthDefinition = { title: healthTitle, categories: healthCategories, scale: healthScale };
+/** Keep browser response tokens separate across anonymous campaigns. */
 export const surveyCookieName = (campaignId: string) => `health_${campaignId}`;
+/** Reject malformed campaign identifiers before looking up records or cookies. */
 export const validCampaignId = (id: string) => /^[a-z0-9]{20,32}$/.test(id);
 
 export const minimumHealthResponses = 10;
 
+/** Report health scores only when enough eligible answers support the area or statement. */
 export function aggregateHealthScores(responses: { answers: unknown }[], categories = healthCategories, minimum = minimumHealthResponses) {
   return categories.flatMap((category, categoryIndex) => {
     const questionScores = category.questions.map((question, index) => ({
@@ -82,6 +88,7 @@ export function aggregateHealthScores(responses: { answers: unknown }[], categor
   }).sort((first, second) => second.score - first.score);
 }
 
+/** Recover a stored campaign's question structure from its instrument definition. */
 export function readHealthCategories(definition: unknown) {
   if (!definition || typeof definition !== "object" || !("categories" in definition)) return null;
   const { categories } = definition;

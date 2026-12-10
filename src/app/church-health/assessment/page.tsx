@@ -10,6 +10,7 @@ import { translator } from "../../../lib/i18n/messages";
 import { getLocale } from "../../../lib/i18n/request-locale";
 import { submitPersonalHealth } from "./actions";
 
+/** Let a member submit the standard health questionnaire or view a saved personal result. */
 export default async function HealthAssessment({ searchParams }: {
   searchParams: Promise<{ result?: string | string[]; incomplete?: string }>;
 }) {

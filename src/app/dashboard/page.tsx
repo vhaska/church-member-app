@@ -6,6 +6,7 @@ import { assessments, historyPresentation } from "../../lib/assessments/dashboar
 import { getPersonalAssessmentHistory } from "../../lib/assessments/personal-assessment";
 import { signOut } from "../actions";
 
+/** Gather the signed-in member's available assessments and submitted history in one place. */
 export default async function Dashboard() {
   const locale = await getLocale();
   const t = translator(locale);

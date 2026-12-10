@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import type { Prisma } from "@prisma/client";
 import { db } from "../database/db";
 
+/** Reuse identical definitions and serialize new version numbering before saving a submitted attempt. */
 export async function savePersonalAssessment({
   memberId, instrument, prefix, definition, answers, result,
 }: {
@@ -36,6 +37,7 @@ export async function savePersonalAssessment({
   });
 }
 
+/** List the member's submitted assessments in stable reverse chronological order for the dashboard. */
 export function getPersonalAssessmentHistory(memberId: string) {
   return db.attempt.findMany({
     where: { memberId: memberId, submittedAt: { not: null }, version: { instrument: { in: ["SPIRITUALITY", "GIFTS", "HEALTH"] } } },

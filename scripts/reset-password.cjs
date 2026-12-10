@@ -6,6 +6,7 @@ const { promisify } = require("node:util");
 
 const derive = promisify(scrypt);
 
+/** Recover an account from the terminal and revoke sessions after the password changes. */
 async function main() {
   const { stdin, stdout } = process;
   if (!stdin.isTTY || !stdout.isTTY) {

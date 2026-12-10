@@ -2,6 +2,7 @@
 
 import { useTranslator } from "../components/locale-provider";
 
+/** Give users localized error feedback and a retry path for route rendering. */
 export default function PortalError({ reset }: { reset: () => void }) {
   const t = useTranslator();
   return <section className="panel auth" role="alert">

@@ -6,6 +6,7 @@ import { spiritualityQuestionId } from "./spirituality";
 type Category = { name?: string; questions: string[] };
 type Review = { categories: Category[]; scale: string[]; firstValue: number; sourceOrder: boolean; questionOrder?: string[]; locale: Locale };
 
+/** Snapshot submitted wording, locale, scale and question order for later review. */
 export function createAnswerReview(
   locale: Locale,
   categories: Category[],
@@ -27,10 +28,12 @@ export function createAnswerReview(
   };
 }
 
+/** Narrow stored JSON to a non-array object before reading named fields. */
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+/** Validate persisted review data and supply defaults for fields absent from older attempts. */
 function readReview(value: unknown, defaults: Pick<Review, "locale" | "firstValue" | "sourceOrder">): Review | undefined {
   if (!isRecord(value) || !Array.isArray(value.categories) || !Array.isArray(value.scale)) return undefined;
   if (!value.scale.every((label: unknown) => typeof label === "string")) return undefined;
@@ -50,6 +53,7 @@ function readReview(value: unknown, defaults: Pick<Review, "locale" | "firstValu
   };
 }
 
+/** Reconstruct the submitted answer labels and order using the snapshot or historical definition. */
 export function savedAnswers(
   attempt: { result: unknown; answers: unknown; version: { definition: unknown } },
   defaults: Pick<Review, "locale" | "firstValue" | "sourceOrder">,

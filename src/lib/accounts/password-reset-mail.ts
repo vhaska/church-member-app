@@ -8,6 +8,7 @@ import { portalMailConfig } from "./portal-mail";
 
 export const passwordResetMailConfig = portalMailConfig;
 
+/** Send a localized recovery link without exposing the reset token in the portal UI. */
 export async function sendPasswordReset(
   config: NonNullable<ReturnType<typeof passwordResetMailConfig>>,
   email: string,

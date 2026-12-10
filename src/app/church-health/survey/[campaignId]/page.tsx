@@ -9,6 +9,7 @@ import { db } from "../../../../lib/database/db";
 import { healthScale, healthTitle, surveyCookieName, validCampaignId } from "../../../../lib/assessments/church-health";
 import { submitHealthSurvey } from "../../actions";
 
+/** Resolve the campaign and browser response before showing the anonymous survey flow. */
 export default async function HealthSurveyPage({ params, searchParams }: {
   params: Promise<{ campaignId: string }>;
   searchParams: Promise<{ incomplete?: string }>;

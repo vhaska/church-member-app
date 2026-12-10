@@ -10,6 +10,7 @@ import { spiritualityQuestionId } from "../../lib/assessments/spirituality";
 
 import { getSpiritualityInstrument, spiritualityInstrumentPrefix } from "../../lib/assessments/spirituality-instrument";
 
+/** Validate and score the spirituality submission before opening its saved result. */
 export async function submitSpirituality(locale: Locale, formData: FormData) {
   const member = await requireMember();
   const spirituality = getSpiritualityInstrument("en");

@@ -5,6 +5,7 @@ import type { Locale } from "../i18n/locale";
 import { translator } from "../i18n/messages";
 import type { portalMailConfig } from "./portal-mail";
 
+/** Send the recipient a localized invitation with the code and assigned role. */
 export async function sendInvitation(
   config: NonNullable<ReturnType<typeof portalMailConfig>>,
   invitation: { email: string; code: string; church: string; roleLabel: string },

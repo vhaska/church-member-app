@@ -5,6 +5,7 @@ const root = path.join(__dirname, "../content");
 const approvalsFile = path.join(root, "translation-approvals.json");
 const files = fs.readdirSync(path.join(root, "en")).filter((file) => file.endsWith(".json"));
 
+/** Load a JSON catalogue for the translation maintenance commands. */
 function read(file) {
   const content = JSON.parse(fs.readFileSync(file, "utf8"));
   if (!content || typeof content !== "object" || Array.isArray(content)) {
@@ -13,9 +14,12 @@ function read(file) {
   return content;
 }
 
+/** Compare the variables expected by a translation independently of their order. */
 const placeholders = (text) => [...new Set(text.match(/\{\w+\}/g))].sort().join(",");
+/** Treat blank catalogue strings as missing translations. */
 const valid = (text) => typeof text === "string" && Boolean(text.trim());
 
+/** Check source approval and placeholder compatibility before using translated text. */
 function validateTranslation(locale, file, english, source, translation) {
   for (const [key, text] of Object.entries(english)) {
     if (!valid(text)) throw new Error(`en/${file}: ${key} needs non-empty text.`);
@@ -41,6 +45,7 @@ const modules = {
   "church-health": "churchHealthContent",
 };
 
+/** Generate locale bindings and synchronize translation files with the English catalogue. */
 function syncCatalogues(locales) {
   for (const locale of locales) {
     const folder = path.join(root, locale);
@@ -69,6 +74,7 @@ function syncCatalogues(locales) {
   console.log(`Prepared catalogues for ${locales.length + 1} languages.`);
 }
 
+/** Dispatch translation checks, approvals and catalogue synchronization from the command line. */
 function main() {
   const [mode = "check", locale, group, ...keys] = process.argv.slice(2);
   const languages = read(path.join(root, "languages.json"));

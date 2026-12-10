@@ -5,6 +5,7 @@ type Catalogue = Record<string, string>;
 type TranslationApprovals = Partial<Record<Exclude<Locale, "en">, Catalogue>>;
 const approvals: TranslationApprovals = approved;
 
+/** Resolve localized content with English as the fallback when a translation is unavailable. */
 export function createContentCatalogue(
   english: Catalogue,
   reference: Catalogue,

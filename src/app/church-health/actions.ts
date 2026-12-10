@@ -7,6 +7,7 @@ import { db } from "../../lib/database/db";
 import { readHealthCategories, surveyCookieName, validCampaignId } from "../../lib/assessments/church-health";
 import { spiritualityQuestionId } from "../../lib/assessments/spirituality";
 
+/** Save an anonymous campaign submission against the response tied to the browser. */
 export async function submitHealthSurvey(campaignId: string, formData: FormData) {
   if (!validCampaignId(campaignId)) notFound();
   const path = `/church-health/survey/${campaignId}`;

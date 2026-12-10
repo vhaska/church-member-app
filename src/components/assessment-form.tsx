@@ -2,6 +2,7 @@ import { getTranslator } from "../lib/i18n/request-locale";
 import { randomInt } from "node:crypto";
 import { spiritualityQuestionId } from "../lib/assessments/spirituality";
 
+/** Render a shared questionnaire with each instrument's scale and display order. */
 export async function AssessmentForm({ categories, scale, firstValue = 1, sourceOrder = false, showValues = false, buttonLabel = "Submit and view results", action }: {
   categories: { questions: string[] }[];
   scale: string[];

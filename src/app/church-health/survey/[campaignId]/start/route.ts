@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "../../../../../lib/database/db";
 import { surveyCookieName, validCampaignId } from "../../../../../lib/assessments/church-health";
 
+/** Start an anonymous campaign response and associate it with the browser before displaying questions. */
 export async function GET(request: NextRequest, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
   if (!validCampaignId(campaignId)) return new NextResponse(null, { status: 404 });

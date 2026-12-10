@@ -8,23 +8,30 @@ import { db } from "../database/db";
 const derive = promisify(scrypt);
 const sessionCookie = "church_session";
 const sessionDuration = 60 * 60 * 24 * 7;
+/** Store token fingerprints so a database read does not reveal usable bearer tokens. */
 export const digest = (value: string) => createHash("sha256").update(value).digest("hex");
+/** Issue an unpredictable bearer token in the URL-safe format shared by accounts and surveys. */
 export const newToken = () => randomBytes(32).toString("base64url");
+/** Reject malformed bearer tokens before hashing or querying for them. */
 export const validToken = (value: string) => /^[\w-]{43}$/.test(value);
+/** Apply the portal's length and format checks before looking up or storing an address. */
 export const validEmail = (value: string) => value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
+/** Store a salted scrypt hash so each password has its own derivation salt. */
 export async function hashPassword(password: string) {
   const salt = randomBytes(16).toString("hex");
   const hash = await derive(password, salt, 64) as Buffer;
   return salt + "." + hash.toString("hex");
 }
 
+/** Run scrypt even for missing accounts and compare the derived bytes in constant time. */
 export async function verifyPassword(password: string, stored?: string) {
   const [salt, hash] = (stored ?? "0".repeat(32) + "." + "0".repeat(128)).split(".");
   const actual = await derive(password, salt, 64) as Buffer;
   return timingSafeEqual(actual, Buffer.from(hash, "hex")) && Boolean(stored);
 }
 
+/** Rotate the browser session and reject sign-ins if a concurrent password reset changed the verified hash. */
 export async function createSession(memberId: string, expectedPasswordHash?: string) {
   const token = newToken();
   const jar = await cookies();
@@ -52,6 +59,7 @@ export async function createSession(memberId: string, expectedPasswordHash?: str
   return true;
 }
 
+/** Revoke the server-side session before removing the browser cookie. */
 export async function clearSession() {
   const jar = await cookies();
   const token = jar.get(sessionCookie)?.value;
@@ -59,6 +67,7 @@ export async function clearSession() {
   jar.delete(sessionCookie);
 }
 
+/** Resolve an unexpired session to the current membership and role for this request. */
 export async function currentMember() {
   const token = (await cookies()).get(sessionCookie)?.value;
   if (!token || !validToken(token)) return null;
@@ -69,6 +78,7 @@ export async function currentMember() {
   return session?.member ?? null;
 }
 
+/** Send unauthenticated visitors to sign-in before a private page or action continues. */
 export async function requireMember() {
   const member = await currentMember();
   if (!member) redirect("/sign-in");

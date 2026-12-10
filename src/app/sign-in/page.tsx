@@ -3,6 +3,7 @@ import { passwordResetMailConfig } from "../../lib/accounts/password-reset-mail"
 import Link from "next/link";
 import { PortalForm } from "../../components/forms";
 
+/** Show the sign-in form and acknowledge a completed password reset. */
 export default async function SignIn({ searchParams }: { searchParams: Promise<{ passwordReset?: string }> }) {
   const t = await getTranslator();
   const { passwordReset } = await searchParams;

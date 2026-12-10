@@ -1,5 +1,6 @@
 const { createDatabaseClient } = require("../src/lib/database/client.cjs");
 
+/** Check database connectivity and required tables before starting local development. */
 async function main() {
   const db = createDatabaseClient();
   try {

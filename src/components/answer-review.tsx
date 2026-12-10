@@ -2,6 +2,7 @@ import type { Locale } from "../lib/i18n/locale";
 import { translator } from "../lib/i18n/messages";
 import { savedAnswers } from "../lib/assessments/answer-review";
 
+/** Render the submitted answers using saved wording when it is available. */
 export function AnswerReview({ attempt, locale, firstValue, sourceOrder = false, originalLocale = "en" }: {
   attempt: Parameters<typeof savedAnswers>[0];
   locale: Locale;

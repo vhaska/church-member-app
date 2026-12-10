@@ -9,6 +9,7 @@ import { translator } from "../../lib/i18n/messages";
 import { AssessmentForm } from "../../components/assessment-form";
 import { submitGifts } from "./actions";
 
+/** Let a member open the gift survey or revisit a saved result they own. */
 export default async function SpiritualGiftsPage({
   searchParams,
 }: {
